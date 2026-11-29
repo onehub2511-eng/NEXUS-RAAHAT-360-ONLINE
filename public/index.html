@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F33">
+  <meta name="description" content="NEXUS RAAHAT 360 — independent national multi-hazard awareness and coordination platform.">
+  <title>NEXUS RAAHAT 360 | Independent Awareness & Coordination</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/nexus-mark.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview" id="brandHome" aria-label="NEXUS RAAHAT 360 project overview">
+      <span class="brand-symbol"><img src="/assets/nexus-mark.svg" alt="" width="42" height="42"></span>
+      <span class="brand-copy"><strong>NEXUS RAAHAT <em>360</em></strong><small>INDEPENDENT AWARENESS PLATFORM</small></span>
+    </a>
+    <div class="workspace-tag"><span class="status-led"></span> STORED RECORDS WORKSPACE</div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <span class="nav-label">OVERVIEW</span>
+      <button class="nav-item active" data-view="overview"><span class="nav-symbol">⌂</span><span>Project overview</span></button>
+      <button class="nav-item" data-view="dashboard"><span class="nav-symbol">▦</span><span>Command centre</span></button>
+      <button class="nav-item" data-view="map"><span class="nav-symbol">⌖</span><span>India reference map</span></button>
+      <button class="nav-item" data-view="weather"><span class="nav-symbol">◉</span><span>Weather intelligence</span></button>
+      <span class="nav-label">LIVE INTELLIGENCE</span>
+      <button class="nav-item" data-view="alerts"><span class="nav-symbol">◉</span><span>Live warnings</span><b class="nav-count nav-alert-count" id="liveAlertNavCount">—</b></button>
+      <button class="nav-item" data-view="news"><span class="nav-symbol">▤</span><span>Live news</span></button>
+      <span class="nav-label">COORDINATION</span>
+      <button class="nav-item" data-view="incidents"><span class="nav-symbol">⚑</span><span>Incident reports</span><b class="nav-count" id="unverifiedNavCount">0</b></button>
+      <button class="nav-item" data-view="resources"><span class="nav-symbol">▤</span><span>Relief inventory</span></button>
+      <button class="nav-item" data-view="tasks"><span class="nav-symbol">✓</span><span>Tasks & recovery</span></button>
+      <span class="nav-label">INSIGHT & GOVERNANCE</span>
+      <button class="nav-item" data-view="analytics"><span class="nav-symbol">▥</span><span>Analytics & reports</span></button>
+      <button class="nav-item" data-view="sources"><span class="nav-symbol">◌</span><span>Data source health</span></button>
+      <button class="nav-item" data-view="about"><span class="nav-symbol">ⓘ</span><span>About this platform</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="reviewer-card"><div class="reviewer-avatar" id="reviewerAvatar">P</div><div class="reviewer-person"><strong id="reviewerName">Public workspace</strong><small id="reviewerRole">Not signed in</small></div><button id="reviewerAction" class="icon-button compact" aria-label="Reviewer sign in" title="Reviewer sign in">↗</button></div>
+      <div class="sidebar-disclaimer">Independent educational / exhibition platform.<br><strong>Not an emergency service.</strong></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-leading"><button id="sidebarToggle" class="icon-button sidebar-toggle" aria-label="Toggle navigation" aria-expanded="true" title="Collapse sidebar">☰</button><div class="breadcrumb"><span>National awareness workspace</span><b>/</b><strong id="crumbCurrent">Project overview</strong></div></div>
+      <div class="topbar-tools">
+        <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search records and regions…" aria-label="Search records and regions"><kbd>Ctrl K</kbd></label>
+        <select id="stateFilter" class="top-filter" aria-label="Filter by state"><option value="">All states / UTs</option></select>
+        <select id="categoryFilter" class="top-filter" aria-label="Filter by category"><option value="">All categories</option><option>Flood</option><option>Cyclone</option><option>Landslide</option><option>Earthquake</option><option>Heatwave</option><option>Thunderstorm</option><option>Fire</option><option>Industrial accident</option><option>Other</option></select>
+        <select id="priorityFilter" class="top-filter" aria-label="Filter by priority"><option value="">All priorities</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select>
+        <button id="themeToggle" class="icon-button theme-toggle" aria-label="Switch theme" title="Switch light or dark theme">◐</button>
+      </div>
+    </header>
+    <div class="disclaimer-strip"><strong>INDEPENDENT EDUCATIONAL / EXHIBITION AWARENESS PLATFORM</strong><span>Not affiliated with Government of India, NDMA or IMD · Not an emergency hotline or response service</span></div>
+
+    <div class="content-wrap" id="contentWrap">
+      <section class="view active" id="view-overview" data-title="Project overview">
+        <div class="overview-hero panel">
+          <div class="overview-hero-copy">
+            <div class="eyebrow">INDEPENDENT PLATFORM · PROJECT BRIEF</div>
+            <h1>One workspace for clearer hazard awareness.</h1>
+            <p>NEXUS RAAHAT 360 brings public-source weather, published hazard feeds, geographic context and locally managed coordination records into one carefully labelled workspace.</p>
+            <div class="overview-actions">
+              <button class="button button-primary" data-open-view="dashboard">Open command centre <span aria-hidden="true">→</span></button>
+              <button class="button button-outline" data-open-view="sources">Explore data sources</button>
+            </div>
+            <div class="overview-identity"><span class="identity-led"></span> Independent educational / exhibition awareness platform · Not an emergency service</div>
+          </div>
+          <div class="overview-brand-panel">
+            <img src="/assets/nexus-mark.svg" alt="NEXUS RAAHAT 360 compass and connected-nodes logo" width="104" height="104">
+            <strong>NEXUS <span>RAAHAT</span> 360</strong>
+            <small>National Intelligence. Geographic Awareness. Coordinated Response.</small>
+            <div class="overview-stat-row"><span>28 States</span><i></i><span>8 Union Territories</span></div>
+          </div>
+        </div>
+
+        <div class="overview-section-heading"><div><div class="eyebrow">LIVE GEOGRAPHIC CONTEXT</div><h2>India reference map</h2><p>Provider-backed map tiles with regional reference points and available live-source markers.</p></div><button class="text-button" data-open-view="map">Open full interactive map →</button></div>
+        <article class="panel overview-map-panel">
+          <div class="overview-map-head"><div><strong>National geographic overview</strong><small>Map points are reference locations, not official boundaries or dispatch coordinates.</small></div><span class="status-pill status-neutral" id="overviewMapStatus">MAP CONNECTING</span></div>
+          <div id="overviewMap" class="overview-map" role="application" aria-label="Interactive India overview map with public-source hazard markers"></div>
+          <div class="overview-map-legend"><span><i class="legend-dot weather"></i>Regional reference</span><span><i class="legend-dot warning"></i>Published warning feed</span><span><i class="legend-dot gdacs"></i>GDACS event</span><span><i class="legend-dot usgs"></i>USGS earthquake</span><span><i class="legend-dot fire"></i>NASA hotspot</span><span><i class="legend-dot incident"></i>Stored report</span></div>
+        </article>
+
+        <div class="overview-section-heading"><div><div class="eyebrow">GETTING STARTED</div><h2>Run the application on Windows</h2><p>First-time setup from Command Prompt (CMD), inside the project folder.</p></div><span class="data-chip">Node.js ≥ 22.13.0</span></div>
+        <div class="quickstart-grid">
+          <article class="panel quickstart-card"><span class="quickstart-step">01</span><div><h3>Configure your environment</h3><p>Copy the sample environment file, then set a private session secret and reviewer password.</p><pre><code>copy .env.example .env
+notepad .env</code></pre></div></article>
+          <article class="panel quickstart-card"><span class="quickstart-step">02</span><div><h3>Install and verify</h3><p>Install the project libraries, run the syntax check and execute the automated test suite.</p><pre><code>npm install
+npm run check
+npm test</code></pre></div></article>
+          <article class="panel quickstart-card"><span class="quickstart-step">03</span><div><h3>Start NEXUS</h3><p>Start the web server and keep this terminal window open while the application is in use.</p><pre><code>npm start
+http://localhost:3000</code></pre></div></article>
+        </div>
+
+        <div class="overview-section-heading"><div><div class="eyebrow">SYSTEM DESIGN</div><h2>What powers the platform?</h2><p>A small full-stack application with server-side provider access and local persistent records.</p></div></div>
+        <div class="architecture-grid">
+          <article class="panel architecture-card"><span class="architecture-icon">UI</span><h3>Web interface</h3><p>HTML, CSS and browser JavaScript provide the responsive screens, filters, forms, map layers and charts.</p><small>Runs in the user's browser</small></article>
+          <article class="panel architecture-card"><span class="architecture-icon">API</span><h3>Application server</h3><p>Node.js and Express validate requests, protect reviewer actions, fetch external sources and return normalized results.</p><small>Secrets remain on the server</small></article>
+          <article class="panel architecture-card"><span class="architecture-icon">DB</span><h3>Persistent storage</h3><p>SQLite stores incident reports, private reporter contacts, inventory transactions, tasks, recovery milestones and feed caches.</p><small>Back up the data directory</small></article>
+          <article class="panel architecture-card"><span class="architecture-icon">GIS</span><h3>Maps and analytics</h3><p>Leaflet renders map layers, OpenStreetMap supplies the basemap, and Chart.js visualizes stored application records.</p><small>External map tiles need internet</small></article>
+        </div>
+
+        <div class="overview-section-heading"><div><div class="eyebrow">DATA PROVENANCE</div><h2>What comes from where?</h2><p>API keys are not required for every source. Optional credentials are listed honestly below.</p></div><button class="text-button" data-open-view="sources">View source health →</button></div>
+        <div class="table-scroll panel overview-provider-panel">
+          <table class="data-table overview-provider-table"><thead><tr><th>Provider / technology</th><th>Used for</th><th>Credential</th><th>Important note</th></tr></thead><tbody>
+            <tr><td><strong>Open-Meteo</strong></td><td>Regional forecast model and air-quality model</td><td><span class="credential-chip credential-no">No key</span></td><td>Model output, not an IMD observation or official warning.</td></tr>
+            <tr><td><strong>India Meteorological Department</strong></td><td>City forecast, current station weather, district warnings and nowcasts</td><td><span class="credential-chip credential-check">Provider access may apply</span></td><td>Uses published IMD endpoints; availability and access policy are controlled by IMD.</td></tr>
+            <tr><td><strong>NDMA SACHET</strong></td><td>CAP / RSS public warning feed</td><td><span class="credential-chip credential-no">No key</span></td><td>Always open the original bulletin for full instructions and local validity.</td></tr>
+            <tr><td><strong>GDACS</strong></td><td>Geospatial multi-hazard event catalogue</td><td><span class="credential-chip credential-no">No key</span></td><td>Global event intelligence, not a local emergency alert.</td></tr>
+            <tr><td><strong>USGS ComCat</strong></td><td>Earthquake event catalogue</td><td><span class="credential-chip credential-no">No key</span></td><td>Catalogue events are not local warnings or impact confirmations.</td></tr>
+            <tr><td><strong>GDELT DOC 2.0</strong></td><td>Searches recent public news coverage</td><td><span class="credential-chip credential-no">No key</span></td><td>News reports are media coverage, not official or verified alerts.</td></tr>
+            <tr><td><strong>NASA FIRMS</strong></td><td>VIIRS satellite thermal hotspot detections</td><td><span class="credential-chip credential-key">Free MAP_KEY required</span></td><td>Configure NASA_FIRMS_MAP_KEY in the private .env file; hotspots are not ground-confirmed fires.</td></tr>
+            <tr><td><strong>OpenStreetMap / Leaflet</strong></td><td>Interactive geographic basemap and map controls</td><td><span class="credential-chip credential-no">No app key</span></td><td>Visible attribution and the tile provider's fair-use policy apply.</td></tr>
+            <tr><td><strong>Chart.js</strong></td><td>Analytics charts</td><td><span class="credential-chip credential-no">No key</span></td><td>Charts use records stored in this application.</td></tr>
+          </tbody></table>
+        </div>
+
+        <div class="overview-bottom-grid">
+          <article class="panel overview-note-card"><div class="eyebrow">WORKFLOW</div><h3>How information moves</h3><ol><li>External sources are requested by the server and labelled by provider.</li><li>Public submissions are stored as <strong>UNVERIFIED</strong>.</li><li>An authorised reviewer can assess submissions and record status history.</li><li>Inventory, requests, tasks and recovery milestones are maintained as separate platform records.</li></ol></article>
+          <article class="panel overview-note-card"><div class="eyebrow">TRUST & LIMITATIONS</div><h3>What this platform does not do</h3><p>It does not issue warnings, confirm disasters, dispatch responders, contact emergency services or access government control-room systems. Provider outages are shown as unavailable or stale instead of being replaced with invented values.</p><button class="text-button" data-open-view="about">Read governance and limitations →</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-dashboard" data-title="Command centre">
+        <div class="page-heading"><div><div class="eyebrow">NATIONAL SITUATIONAL AWARENESS</div><h1>Command centre</h1><p>Geographic context, stored submissions and coordination workflow records.</p></div><div class="heading-meta"><span class="last-updated"><i></i><span id="lastUpdated">Workspace connecting…</span></span><button class="button button-outline" id="generateSitrep">Print SitRep</button><button class="button button-outline" id="refreshAll">↻ Refresh</button></div></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="dashboard-grid">
+          <article class="panel map-panel"><div class="panel-heading"><div><h2>India geographic overview</h2><p>28 States · 8 Union Territories · reference locations</p></div><button class="text-button" data-open-view="map">Open map →</button></div><div class="map-toolbar dashboard-map-toolbar"><span id="dashboardMapStatus" class="status-pill status-neutral">MAP CONNECTING</span><button class="text-button" data-open-view="map">Explore layers →</button></div><div id="dashboardMap" class="mini-map" role="application" aria-label="Interactive India map showing available weather references, warnings, hazard events and stored reports"></div><div class="map-inline-legend"><span><i class="legend-dot incident"></i>Stored report</span><span><i class="legend-dot weather"></i>Weather reference</span></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Situation snapshot</h2><p>Current stored workspace</p></div><span class="status-pill status-good">STORED RECORDS</span></div><div id="situationSnapshot" class="snapshot-list"></div></article>
+          <article class="panel feed-panel"><div class="panel-heading"><div><h2>Recent report activity</h2><p>Platform submission and review trail</p></div><button class="text-button" data-open-view="incidents">View reports →</button></div><div id="recentActivity" class="activity-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Inventory threshold watch</h2><p>Items at or below configured stock level</p></div><button class="text-button" data-open-view="resources">Inventory →</button></div><div id="resourceWatch" class="resource-watch"></div></article>
+          <article class="panel live-brief-panel"><div class="panel-heading"><div><h2>Latest official warning signals</h2><p>IMD / NDMA source feeds · connection state shown</p></div><button class="text-button" data-open-view="alerts">Open live warnings →</button></div><div id="dashboardAlertFeed" class="live-brief-list"></div></article>
+          <article class="panel live-brief-panel"><div class="panel-heading"><div><h2>India hazard news watch</h2><p>GDELT media coverage · not official alerts</p></div><button class="text-button" data-open-view="news">Open news monitor →</button></div><div id="dashboardNewsFeed" class="live-brief-list"></div></article>
+        </div>
+        <article class="panel audit-panel reviewer-only section-gap"><div class="panel-heading"><div><h2>Audit trail</h2><p>Reviewer-visible event history across incident reviews, inventory movements and task updates</p></div><button class="button button-outline" id="refreshAuditTrail">↻ Refresh audit trail</button></div><div class="table-scroll"><table class="data-table audit-table"><thead><tr><th>Time</th><th>Source</th><th>Record</th><th>Event</th><th>Note</th><th>Actor</th></tr></thead><tbody id="auditTrailBody"><tr><td colspan="6" class="empty-table">Reviewer sign-in is required to view the audit trail.</td></tr></tbody></table></div><div class="audit-privacy-note">Contains internal reviewer notes and actor labels. Visible only during an authenticated reviewer session.</div></article>
+        <div class="notice-line"><span class="notice-icon">i</span><p>Stored records are user-submitted or reviewer-entered platform data. They are not official incident intelligence, confirmed field conditions or dispatch orders.</p></div>
+      </section>
+
+      <section class="view" id="view-map" data-title="India reference map">
+        <div class="page-heading"><div><div class="eyebrow">GEOGRAPHIC AWARENESS</div><h1>India reference map</h1><p>Explore regional reference points, stored incident locations and model weather references.</p></div><div class="heading-meta"><span class="data-chip">36 regions</span><span class="data-chip">Live basemap · map tiles</span></div></div>
+        <div class="map-layout"><article class="panel map-workspace"><div class="map-toolbar"><div class="map-layers"><label><input type="checkbox" id="layerWeather" checked> Weather reference points</label><label><input type="checkbox" id="layerImdAlerts" checked> IMD / SACHET official warnings</label><label><input type="checkbox" id="layerGdacs" checked> GDACS geospatial events</label><label><input type="checkbox" id="layerUSGS" checked> USGS earthquake events</label><label><input type="checkbox" id="layerFirms" checked> NASA satellite hotspots</label><label><input type="checkbox" id="layerIncidents" checked> Stored reports</label></div><span id="mapTileStatus" class="status-pill status-neutral">MAP CONNECTING</span></div><div id="mainMap" class="main-map" role="application" aria-label="Interactive live map with weather reference points, IMD warnings, GDACS events and stored incident reports"></div><div class="map-inline-legend"><span><i class="legend-dot weather"></i>Weather reference point</span><span><i class="legend-dot warning"></i>Official warning source</span><span><i class="legend-dot incident"></i>Stored report</span><span><i class="legend-dot gdacs"></i>GDACS event</span><span><i class="legend-dot usgs"></i>USGS earthquake</span><span><i class="legend-dot fire"></i>NASA FIRMS hotspot</span></div><div class="map-footer"><span>Basemap: OpenStreetMap · © OpenStreetMap contributors · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Report map issue</a></span><span>Reference markers are not an official dispatch or boundary layer</span></div></article>
+          <aside class="panel region-panel"><div class="panel-heading"><div><h2>Region inspector</h2><p>Select a region or map marker</p></div></div><div id="regionInspector" class="region-inspector"><div class="empty-state"><span class="empty-icon">⌖</span><strong>Select a region</strong><p>Choose a state or UT to inspect reference information and stored records.</p></div></div><div class="region-list-title"><strong>All regions</strong><span>28 States · 8 UTs</span></div><div class="region-list" id="regionList"></div></aside></div>
+        <div class="notice-line"><span class="notice-icon">i</span><p>Live map tiles are provided by OpenStreetMap. IMD district warnings may be shown at district/reference level only when the provider supplies coordinates; GDACS markers use event coordinates when available. Stored reports use their selected state reference point unless a precise coordinate is separately collected.</p></div>
+      </section>
+
+      <section class="view" id="view-weather" data-title="Weather intelligence">
+        <div class="page-heading"><div><div class="eyebrow">MODEL-BASED WEATHER CONTEXT</div><h1>Weather intelligence</h1><p>Current model fields for regional reference locations. Values are not official IMD observations.</p></div><div class="heading-meta"><span class="status-pill status-neutral" id="weatherSourceStatus">CONNECTING</span><button class="button button-outline" id="refreshWeather">↻ Refresh model data</button></div></div>
+        <div class="weather-attribution"><strong>Source: Open-Meteo</strong><span>Forecast / numerical model output · retrieval time shown below · not an official alert feed</span><span id="weatherUpdated">No successful retrieval yet</span></div>
+        <div class="weather-summary-grid" id="weatherSummary"></div>
+        <article class="panel weather-forecast-panel"><div class="panel-heading"><div><h2>Seven-day outlook</h2><p>Daily forecast ranges and precipitation probability · model output</p></div><span class="status-pill status-blue">FORECAST</span></div><div id="weatherForecast" class="forecast-strip"></div></article>
+        <article class="panel section-gap"><div class="panel-heading table-heading"><div><h2>IMD current station observations</h2><p>Official station observations · source date/time and field coverage vary by station</p></div><div class="heading-meta"><span id="imdCurrentWeatherStatus" class="status-pill status-neutral">UNAVAILABLE</span><input id="imdCurrentWeatherSearch" class="table-search" type="search" placeholder="Find an IMD station…" aria-label="Search IMD current observations"></div></div><div class="weather-attribution"><strong>Source: India Meteorological Department · Current Weather API</strong><span id="imdCurrentWeatherUpdated">No current IMD station observations retrieved yet.</span><a href="https://api.imd.gov.in/public/api_reference.html" target="_blank" rel="noopener noreferrer">IMD API reference ↗</a></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Station</th><th>Observation time</th><th>Temperature</th><th>Humidity</th><th>Wind</th><th>24-hour rainfall</th><th>Pressure</th></tr></thead><tbody id="imdCurrentWeatherTableBody"></tbody></table></div></article>
+        <article class="panel section-gap"><div class="panel-heading"><div><h2>Air-quality reference</h2><p>Open-Meteo atmospheric model fields · US AQI scale shown where present</p></div><span id="airQualityStatus" class="status-pill status-neutral">UNAVAILABLE</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Region / capital</th><th>US AQI</th><th>PM2.5</th><th>PM10</th><th>Valid time</th><th>Data state</th></tr></thead><tbody id="airQualityTableBody"></tbody></table></div></article>
+        <article class="panel section-gap"><div class="panel-heading table-heading"><div><h2>IMD official city forecast</h2><p>IMD station observations and seven-day forecast fields · station coverage varies by city</p></div><div class="heading-meta"><span id="imdCityForecastStatus" class="status-pill status-neutral">UNAVAILABLE</span><input id="imdCityForecastSearch" class="table-search" type="search" placeholder="Find an IMD station…" aria-label="Search IMD city forecasts"></div></div><div class="weather-attribution"><strong>Source: India Meteorological Department</strong><span id="imdCityForecastUpdated">No official city forecast data retrieved yet.</span><a href="https://city.imd.gov.in/" target="_blank" rel="noopener noreferrer">Open IMD City Forecast ↗</a></div><div class="table-scroll"><table class="data-table"><thead><tr><th>City / station</th><th>Observation date</th><th>Recorded high / low</th><th>24-hour rainfall</th><th>Humidity 08:30 / 17:30</th><th>Today's forecast</th><th>Day 7 forecast</th></tr></thead><tbody id="imdCityForecastTableBody"></tbody></table></div></article>
+        <article class="panel section-gap"><div class="panel-heading table-heading"><div><h2>Regional weather reference table</h2><p>Reference points across all 36 States and UTs</p></div><input id="weatherSearch" class="table-search" type="search" placeholder="Find a state or capital…"></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Region / capital</th><th>Temperature</th><th>Feels like</th><th>Humidity</th><th>Wind</th><th>Precipitation</th><th>Data basis</th></tr></thead><tbody id="weatherTableBody"></tbody></table></div></article>
+        <div class="notice-line"><span class="notice-icon">i</span><p>Open-Meteo provides weather forecast/model output. A successful connection does not make the values official observations or warnings. When the provider is unavailable, the platform displays no substitute values.</p></div>
+      </section>
+
+      <section class="view" id="view-alerts" data-title="Live warnings">
+        <div class="page-heading"><div><div class="eyebrow">LIVE SOURCE-VERIFIED WARNING FEEDS</div><h1>Live warnings & hazard alerts</h1><p>Official IMD / NDMA records are separated from GDACS / USGS event catalogues and NASA satellite detections.</p></div><div class="heading-meta"><span id="alertsOverallStatus" class="status-pill status-neutral">CONNECTING</span><button class="button button-outline" id="refreshAlerts">↻ Refresh feeds</button><a class="button button-primary" href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener noreferrer">Open SACHET ↗</a></div></div>
+        <div class="official-disclaimer"><strong>IMPORTANT</strong><p>Use original agency portals for instructions. This independent platform republishes feed data for awareness and may be delayed, incomplete or unavailable. A green/no-item result is not proof that no hazard exists.</p></div>
+        <div class="alert-source-grid" id="alertSourceGrid"></div>
+        <article class="panel firms-panel"><div class="panel-heading table-heading"><div><h2>Satellite hotspot detections</h2><p>NASA FIRMS · VIIRS Suomi-NPP near-real-time observations · detections are not ground-confirmed fires</p></div><div class="heading-meta"><span id="firmsStatus" class="status-pill status-neutral">NOT CONFIGURED</span><button class="button button-outline" id="refreshFires">↻ Refresh satellite feed</button></div></div><div class="weather-attribution"><strong id="firmsRecordCount">0 detections</strong><span id="firmsUpdated">NASA FIRMS MAP_KEY is optional and is configured on the server only.</span><a href="https://firms.modaps.eosdis.nasa.gov/api/map_key/" target="_blank" rel="noopener noreferrer">NASA FIRMS MAP_KEY information ↗</a></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Acquisition date / time</th><th>Coordinates</th><th>Confidence</th><th>Brightness</th><th>Fire radiative power</th><th>Satellite</th></tr></thead><tbody id="firmsTableBody"></tbody></table></div><div class="section-footnote">Satellite thermal anomalies can include non-fire sources and require confirmation. The platform does not automatically classify these detections as verified fires.</div></article>
+        <div class="alert-toolbar"><div class="tab-pills"><button class="tab-pill active" data-alert-filter="ALL">All sources</button><button class="tab-pill" data-alert-filter="OFFICIAL">Official India feeds</button><button class="tab-pill" data-alert-filter="INTERNATIONAL">International events</button></div><span class="table-count" id="liveAlertCount">0 alerts</span></div>
+        <div id="alertsFeed" class="alerts-feed"></div>
+        <div class="source-links"><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer">IMD Mausam ↗</a><a href="https://sachet.ndma.gov.in/CapFeed" target="_blank" rel="noopener noreferrer">NDMA SACHET RSS ↗</a><a href="https://www.gdacs.org/" target="_blank" rel="noopener noreferrer">GDACS ↗</a></div>
+      </section>
+
+      <section class="view" id="view-news" data-title="Live news">
+        <div class="page-heading"><div><div class="eyebrow">OPEN-SOURCE MEDIA MONITOR</div><h1>Live news monitor</h1><p>Recent online media coverage related to disasters and weather in India.</p></div><div class="heading-meta"><span id="newsOverallStatus" class="status-pill status-neutral">CONNECTING</span><button class="button button-outline" id="refreshNews">↻ Refresh news</button></div></div>
+        <div class="news-provenance"><div><strong>GDELT DOC 2.0</strong><p>Aggregated media coverage search. News articles are not government warnings, verified incidents or endorsements.</p></div><span id="newsUpdated">Waiting for provider response</span></div>
+        <div class="news-tools"><input id="newsSearch" class="table-search" type="search" placeholder="Search headlines and publishers…" aria-label="Search live news"><select id="newsSort" class="table-search" aria-label="Sort news"><option value="newest">Newest first</option><option value="source">Publisher A–Z</option></select></div>
+        <div id="newsFeed" class="news-grid"></div>
+        <div class="notice-line"><span class="notice-icon">i</span><p>Headlines and metadata are retrieved from GDELT. Open the original publisher page before relying on a report. Provider limits or network issues can temporarily interrupt refreshes.</p></div>
+      </section>
+
+      <section class="view" id="view-incidents" data-title="Incident reports">
+        <div class="page-heading"><div><div class="eyebrow">PUBLIC REPORT INTAKE & REVIEW</div><h1>Incident reports</h1><p>New reports start as UNVERIFIED and require reviewer assessment.</p></div><div class="heading-meta"><button class="button button-primary" id="openReportForm">＋ Submit a report</button><button class="button button-outline" id="openTracking">Track a report</button><button class="button button-outline reviewer-only" id="openReviewLogin">Reviewer sign in</button></div></div>
+        <div class="workflow-banner"><div class="workflow-step"><b>01</b><span>Submitted</span></div><i>→</i><div class="workflow-step"><b>02</b><span>Unverified</span></div><i>→</i><div class="workflow-step"><b>03</b><span>Reviewer assessment</span></div><i>→</i><div class="workflow-step"><b>04</b><span>Status recorded</span></div><p>“Verified” means an internal platform reviewer changed the status; it is not official confirmation.</p></div>
+        <div class="table-tools"><div class="tab-pills"><button class="tab-pill active" data-report-filter="ALL">All reports</button><button class="tab-pill" data-report-filter="UNVERIFIED">Unverified</button><button class="tab-pill" data-report-filter="VERIFIED">Verified</button><button class="tab-pill" data-report-filter="REJECTED">Rejected</button></div><span class="table-count" id="reportCount">0 records</span></div>
+        <article class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Tracking ID</th><th>Category / priority</th><th>State / locality</th><th>Submitted</th><th>Verification</th><th>Workflow</th><th>Action</th></tr></thead><tbody id="incidentTableBody"></tbody></table></div></article>
+        <div class="notice-line"><span class="notice-icon">i</span><p>Reporter contact details are stored separately and accessible only to authenticated reviewers. Do not submit sensitive personal, financial or medical information.</p></div>
+      </section>
+
+      <section class="view" id="view-resources" data-title="Relief inventory">
+        <div class="page-heading"><div><div class="eyebrow">INVENTORY & REQUEST TRACKING</div><h1>Relief inventory</h1><p>Persistent inventory, stock thresholds, resource requests and transaction audit trail.</p></div><div class="heading-meta"><button class="button button-outline" id="openResourceRequest">Request resources</button><button class="button button-primary reviewer-only" id="openAddResource">＋ Add inventory item</button></div></div>
+        <div class="resource-kpis" id="resourceKpis"></div>
+        <div id="resourceFilterNotice" class="notice-line is-hidden"><span class="notice-icon">i</span><p>Showing inventory items at or below their configured stock threshold.</p><button class="text-button" id="clearLowStockFilter">Show all inventory</button></div>
+        <article class="panel"><div class="panel-heading table-heading"><div><h2>Inventory register</h2><p>Quantities cannot be allocated below zero</p></div><input id="resourceSearch" class="table-search" type="search" placeholder="Search inventory…"></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Resource</th><th>Category</th><th>Available</th><th>Threshold</th><th>Location</th><th>Stock status</th><th>Actions</th></tr></thead><tbody id="resourceTableBody"></tbody></table></div></article>
+        <article class="panel section-gap"><div class="panel-heading"><div><h2>Resource requests</h2><p>Publicly submitted requests are not allocations or confirmed assistance.</p></div><span class="status-pill status-neutral reviewer-only">REVIEWER QUEUE</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Request</th><th>Quantity</th><th>Region</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody id="requestTableBody"></tbody></table></div><div class="public-empty" id="requestPublicNote">Sign in as a reviewer to view and process submitted requests.</div></article>
+      </section>
+
+      <section class="view" id="view-tasks" data-title="Tasks & recovery">
+        <div class="page-heading"><div><div class="eyebrow">COORDINATION WORKFLOW</div><h1>Tasks & recovery</h1><p>Platform task assignments and recovery milestones, not operational dispatch orders.</p></div><div class="heading-meta"><button class="button button-outline reviewer-only" id="openRecoveryForm">＋ Recovery case</button><button class="button button-primary reviewer-only" id="openTaskForm">＋ Create task</button></div></div>
+        <div class="task-summary-grid" id="taskSummary"></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Response task board</h2><p>Reviewer-created task records and status history</p></div><select id="taskStatusFilter" class="table-search"><option value="">All statuses</option><option value="ACTIVE">All active</option><option>QUEUED</option><option>IN PROGRESS</option><option>BLOCKED</option><option>COMPLETED</option></select></div><div class="task-board" id="taskBoard"></div></article>
+        <article class="panel section-gap"><div class="panel-heading"><div><h2>Recovery cases & milestones</h2><p>Progress tracking entered by platform reviewers</p></div></div><div id="recoveryList" class="recovery-list"></div></article>
+      </section>
+
+      <section class="view" id="view-analytics" data-title="Analytics & reports">
+        <div class="page-heading"><div><div class="eyebrow">STORED WORKSPACE ANALYTICS</div><h1>Analytics & reports</h1><p>Charts and summaries are calculated from records stored in this application.</p></div><div class="heading-meta"><button class="button button-outline reviewer-only" id="exportCsv">↓ Export incidents CSV</button><button class="button button-outline reviewer-only" id="exportJson">↓ Export records JSON</button><button class="button button-outline reviewer-only" id="exportGeoJson">↓ Export incidents GeoJSON</button><button class="button button-primary" id="printReport">Print report</button></div></div>
+        <div class="analytics-grid"><article class="panel chart-panel"><div class="panel-heading"><div><h2>Incident categories</h2><p>Stored reports by category</p></div></div><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>Verification status</h2><p>Current reviewer status distribution</p></div></div><div class="chart-wrap"><canvas id="verificationChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>Task workflow</h2><p>Current tasks by status</p></div></div><div class="chart-wrap"><canvas id="taskChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>Inventory position</h2><p>On-hand quantity and configured threshold</p></div></div><div class="chart-wrap"><canvas id="stockChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>Report intake trend</h2><p>Stored submissions by day · last 30 days</p></div></div><div class="chart-wrap"><canvas id="reportTrendChart"></canvas></div></article></div>
+        <div class="notice-line"><span class="notice-icon">i</span><p>Analytics are descriptive counts of app records. They are not forecasts, official incident statistics or verified national risk assessments.</p></div>
+      </section>
+
+      <section class="view" id="view-sources" data-title="Data source health">
+        <div class="page-heading"><div><div class="eyebrow">TRANSPARENCY & DATA PROVENANCE</div><h1>Data source health</h1><p>Know which services are connected and where integrations are not configured.</p></div><div class="heading-meta"><button class="button button-outline" id="refreshSources">↻ Recheck sources</button></div></div>
+        <div class="source-health-grid" id="sourceHealthGrid"></div>
+        <article class="panel provenance-panel"><div class="panel-heading"><div><h2>Source and interpretation register</h2><p>Connection state and limitations</p></div></div><div class="source-register" id="sourceRegister"></div></article>
+        <div class="notice-line"><span class="notice-icon">!</span><p>Live IMD city forecast, district-warning and nowcast endpoints, NDMA SACHET CAP/RSS, GDACS, USGS earthquake catalogue, GDELT news search, Open-Meteo models and optional NASA FIRMS satellite detections are configured as separate source feeds. External availability is shown per provider; no dispatch, field telemetry or government database access is implied.</p></div>
+      </section>
+
+      <section class="view" id="view-about" data-title="About this platform">
+        <div class="page-heading"><div><div class="eyebrow">PLATFORM GOVERNANCE</div><h1>About NEXUS RAAHAT 360</h1><p>Purpose, architecture, data handling and responsible-use boundaries.</p></div><span class="data-chip">Version 1.2.5</span></div>
+        <div class="about-hero panel about-hero-v2"><div class="about-emblem"><img src="/assets/nexus-mark.svg" alt="NEXUS RAAHAT 360 logo" width="88" height="88"><span>INDEPENDENT PLATFORM</span></div><div class="about-hero-copy"><div class="eyebrow">INDEPENDENT NATIONAL MULTI-HAZARD INTELLIGENCE & COORDINATION PLATFORM</div><h2>Awareness, organised responsibly.</h2><p>NEXUS RAAHAT 360 is an independent educational and exhibition awareness application. It demonstrates how public-source information, geographic references and local coordination records can be organised in one transparent workspace.</p><div class="about-tagline">National Intelligence. Geographic Awareness. Coordinated Response.</div></div></div>
+
+        <div class="about-section-head"><span>01</span><div><h2>Identity and scope</h2><p>What the platform is designed to demonstrate.</p></div></div>
+        <div class="about-grid about-grid-3"><article class="panel"><h3>Public-source awareness</h3><p>Displays provider-attributed weather model output, published warning feeds, geospatial event catalogues and public news coverage as distinct information types.</p></article><article class="panel"><h3>Local coordination workspace</h3><p>Provides persistent workflows for public report intake, reviewer decisions, inventory movements, resource requests, tasks and recovery milestones.</p></article><article class="panel"><h3>Geographic context</h3><p>Shows India-wide regional reference points and provider coordinates on an interactive map. State reference points are not exact incident coordinates.</p></article></div>
+
+        <div class="about-section-head"><span>02</span><div><h2>System architecture</h2><p>A browser client, application API and persistent database.</p></div></div>
+        <div class="about-architecture"><div class="about-architecture-step"><b>01 · PRESENTATION</b><strong>HTML · CSS · JavaScript</strong><small>Responsive interface, Leaflet map, Chart.js analytics</small></div><div class="about-architecture-arrow">→</div><div class="about-architecture-step"><b>02 · APPLICATION</b><strong>Node.js · Express</strong><small>Validation, sessions, role-protected review, provider connectors</small></div><div class="about-architecture-arrow">→</div><div class="about-architecture-step"><b>03 · PERSISTENCE</b><strong>SQLite</strong><small>Platform records, private reporter details, audit history, feed cache</small></div></div>
+
+        <div class="about-section-head"><span>03</span><div><h2>Data interpretation and provenance</h2><p>External services are kept separate from user-managed records.</p></div></div>
+        <div class="about-grid"><article class="panel"><h3>Forecasts and observations</h3><p>Open-Meteo provides numerical-model forecasts and air-quality indicators. IMD city forecasts and current station observations are separate provider datasets, displayed with their source and supplied timestamp.</p></article><article class="panel"><h3>Warnings and event catalogues</h3><p>IMD and NDMA SACHET records are displayed as their published warning products. GDACS and USGS records remain event-catalogue information; they are not converted into local warnings.</p></article><article class="panel"><h3>Media and satellite detections</h3><p>GDELT is a news-search feed. NASA FIRMS reports satellite thermal anomalies; these may need ground confirmation and must not be treated as verified fires.</p></article><article class="panel"><h3>Provider health</h3><p>ONLINE, STALE, UNAVAILABLE and NOT CONFIGURED states communicate retrieval health. A cached record retains its original retrieval time and does not become a new observation.</p></article></div>
+
+        <div class="about-section-head"><span>04</span><div><h2>Record handling and access</h2><p>How the application protects workflow information.</p></div></div>
+        <div class="about-policy-grid"><article class="panel"><h3>Incident intake</h3><p>Public reports begin UNVERIFIED. Private reporter contact fields are stored separately from public tracking responses. Reviewer status changes are recorded as application workflow history.</p></article><article class="panel"><h3>Reviewer access</h3><p>Reviewer operations use authenticated server sessions and CSRF-protected state-changing requests. Reviewer credentials and API keys belong in the private .env file, never in browser code.</p></article><article class="panel"><h3>Persistent records</h3><p>SQLite stores workflow records on the configured data path. Back up the database before replacing project files or moving to a host with ephemeral storage.</p></article></div>
+
+        <div class="about-section-head"><span>05</span><div><h2>Limitations and responsible use</h2><p>Important boundaries for users, judges and maintainers.</p></div></div>
+        <div class="official-disclaimer about-disclaimer-v2"><div class="disclaimer-heading"><span>!</span><div><strong>NOT AN OFFICIAL OR EMERGENCY SERVICE</strong><small>Independent educational / exhibition awareness platform</small></div></div><p>This project is not affiliated with or endorsed by the Government of India, NDMA, IMD, any state government, district administration or emergency response authority. It is not an emergency hotline, alert issuer, field-verified intelligence system or dispatch service. Provider data can be delayed, incomplete or unavailable. For urgent decisions, check the original agency bulletin and follow instructions from the appropriate local authorities.</p></div>
+        <div class="about-maintainer-row"><div><strong>Project documentation</strong><span>Quick start, data-source register and operating notes are available on the Project overview page.</span></div><button class="button button-outline" data-open-view="overview">Return to project overview</button></div>
+      </section>
+    </div>
+    <footer class="app-footer"><span>© <span id="footerYear"></span> NEXUS RAAHAT 360 · Independent educational / exhibition awareness platform</span><span>Not a Government of India / NDMA / IMD service · Not an emergency hotline</span></footer>
+  </main>
+</div>
+
+<section id="sitrepPrintRoot" aria-label="Situation report print view"></section>
+<div class="modal-layer" id="modalLayer" aria-hidden="true"><div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><div class="eyebrow" id="modalEyebrow">WORKSPACE ACTION</div><h2 id="modalTitle">Action</h2></div><button class="icon-button" id="modalClose" aria-label="Close dialog">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

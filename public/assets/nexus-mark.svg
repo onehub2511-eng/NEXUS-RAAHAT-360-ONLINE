@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="nexusTitle nexusDesc">
+  <title id="nexusTitle">NEXUS RAAHAT 360 emblem</title>
+  <desc id="nexusDesc">A refined national-awareness emblem combining a compass, protective shield, geographic meridians and connected response nodes.</desc>
+  <defs>
+    <linearGradient id="field" x1="12" y1="9" x2="116" y2="119" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#194D69"/>
+      <stop offset=".58" stop-color="#12324A"/>
+      <stop offset="1" stop-color="#0B1F33"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="25" y1="20" x2="103" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D7F2E8"/>
+      <stop offset=".48" stop-color="#82D2BF"/>
+      <stop offset="1" stop-color="#3AA795"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="48" y1="28" x2="82" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5DCA7"/>
+      <stop offset="1" stop-color="#B98543"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="31" fill="#061725" opacity=".22" filter="url(#shadow)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#field)" stroke="#8DCFC0" stroke-opacity=".38" stroke-width="1.5"/>
+  <circle cx="64" cy="63" r="48" fill="none" stroke="#C7E5DC" stroke-opacity=".16" stroke-width="1"/>
+  <circle cx="64" cy="63" r="40" fill="none" stroke="#C7E5DC" stroke-opacity=".38" stroke-width="1.4" stroke-dasharray="2.5 5"/>
+  <path d="M64 17 99 37v42l-35 31L29 79V37L64 17Z" fill="#0B1F33" fill-opacity=".28" stroke="url(#mint)" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M64 27 89 41v31L64 94 39 72V41l25-14Z" fill="none" stroke="#D5EEE5" stroke-opacity=".68" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="m64 31 9.5 25.5L64 51l-9.5 5.5L64 31Z" fill="url(#gold)"/>
+  <path d="m64 95-9.5-25.5L64 75l9.5-5.5L64 95Z" fill="url(#mint)"/>
+  <path d="m33 63 25.5-9.5L53 63l5.5 9.5L33 63Z" fill="#A9DED0" fill-opacity=".94"/>
+  <path d="m95 63-25.5 9.5L75 63l-5.5-9.5L95 63Z" fill="#A9DED0" fill-opacity=".94"/>
+  <circle cx="64" cy="63" r="9.5" fill="#F8FCFA" stroke="#4BB5A1" stroke-width="3"/>
+  <circle cx="64" cy="17" r="3.4" fill="#DDF4EA" stroke="#3C9F90" stroke-width="1.5"/>
+  <circle cx="99" cy="79" r="3.4" fill="#DDF4EA" stroke="#3C9F90" stroke-width="1.5"/>
+  <circle cx="29" cy="79" r="3.4" fill="#DDF4EA" stroke="#3C9F90" stroke-width="1.5"/>
+  <path d="M18 106h18M92 106h18" stroke="#D2E9E1" stroke-opacity=".52" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M53 106h22" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
