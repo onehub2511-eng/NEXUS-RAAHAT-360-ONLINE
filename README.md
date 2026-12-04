@@ -2,6 +2,13 @@
 
 **National Intelligence. Geographic Awareness. Coordinated Response.**
 
+## Release 1.2.6
+
+- Made the Command Centre the default landing experience; the Project overview remains available as a separate navigation page.
+- Added a universal cross-module search panel for regions, incidents, published warnings, news coverage, weather reference locations, inventory, tasks and recovery cases.
+- Added keyboard-first navigation, a skip-to-content link, refined view/modal/search transitions, and reduced-motion support.
+- Updated the UI integrity suite for the new default route, search interactions and motion accessibility.
+
 An independent multi-hazard awareness and coordination application. The system combines live public information feeds with a persistent local workflow for reports, reviewer decisions, relief inventory, resource requests, response tasks and recovery milestones.
 
 > **Important positioning:** NEXUS RAAHAT 360 is an independent educational / exhibition awareness platform. It is **not** an official Government of India, NDMA, IMD, state-government, district-administration or emergency-response service. It is not an emergency hotline, official alert authority or dispatch service. A `VERIFIED` report means only that a platform reviewer changed its status in this application; it does not constitute government confirmation. Do not use this application as the sole basis for emergency decisions. In an emergency, follow local authorities and official agency channels.
@@ -44,7 +51,7 @@ An independent multi-hazard awareness and coordination application. The system c
 
 ## Project overview and first run
 
-The application opens on the **Project overview** page. It contains a live Leaflet map with independent state from the full map page, the Windows CMD quick start, architecture notes, provider roles and credential requirements. The About page contains five governance sections covering scope, architecture, provenance, record handling and limitations.
+The application opens on the **Command Centre**. The **Project overview** page remains available from the sidebar. It contains a live Leaflet map with independent state from the full map page, the Windows CMD quick start, architecture notes, provider roles and credential requirements. The About page contains five governance sections covering scope, architecture, provenance, record handling and limitations.
 
 For a new Windows installation, open CMD in the extracted project folder:
 
