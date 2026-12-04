@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B1F33">
   <meta name="description" content="NEXUS RAAHAT 360 — independent national multi-hazard awareness and coordination platform.">
-  <title>NEXUS RAAHAT 360 | Independent Awareness & Coordination</title>
+  <title>NEXUS RAAHAT 360 | National Operations Centre</title>
   <link rel="icon" type="image/svg+xml" href="/assets/nexus-mark.svg">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
   <link rel="stylesheet" href="/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#contentWrap">Skip to main content</a>
 <div class="app-shell" id="appShell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#overview" id="brandHome" aria-label="NEXUS RAAHAT 360 project overview">
@@ -21,8 +22,8 @@
     <div class="workspace-tag"><span class="status-led"></span> STORED RECORDS WORKSPACE</div>
     <nav class="nav-list" aria-label="Main navigation">
       <span class="nav-label">OVERVIEW</span>
-      <button class="nav-item active" data-view="overview"><span class="nav-symbol">⌂</span><span>Project overview</span></button>
-      <button class="nav-item" data-view="dashboard"><span class="nav-symbol">▦</span><span>Command centre</span></button>
+      <button class="nav-item" data-view="overview"><span class="nav-symbol">⌂</span><span>Project overview</span></button>
+      <button class="nav-item active" data-view="dashboard" aria-current="page"><span class="nav-symbol">▦</span><span>Command centre</span></button>
       <button class="nav-item" data-view="map"><span class="nav-symbol">⌖</span><span>India reference map</span></button>
       <button class="nav-item" data-view="weather"><span class="nav-symbol">◉</span><span>Weather intelligence</span></button>
       <span class="nav-label">LIVE INTELLIGENCE</span>
@@ -45,9 +46,9 @@
 
   <main class="main-area">
     <header class="topbar">
-      <div class="topbar-leading"><button id="sidebarToggle" class="icon-button sidebar-toggle" aria-label="Toggle navigation" aria-expanded="true" title="Collapse sidebar">☰</button><div class="breadcrumb"><span>National awareness workspace</span><b>/</b><strong id="crumbCurrent">Project overview</strong></div></div>
+      <div class="topbar-leading"><button id="sidebarToggle" class="icon-button sidebar-toggle" aria-label="Toggle navigation" aria-expanded="true" title="Collapse sidebar">☰</button><div class="breadcrumb"><span>National awareness workspace</span><b>/</b><strong id="crumbCurrent">Command centre</strong></div></div>
       <div class="topbar-tools">
-        <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search records and regions…" aria-label="Search records and regions"><kbd>Ctrl K</kbd></label>
+        <div class="global-search-wrap"><label class="global-search"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search records, alerts, resources…" aria-label="Search across the workspace" autocomplete="off" aria-autocomplete="list" aria-controls="globalSearchSuggestions" aria-expanded="false"><kbd>Ctrl K</kbd></label><div class="global-search-results" id="globalSearchSuggestions" role="listbox" aria-label="Quick search results" hidden></div></div>
         <select id="stateFilter" class="top-filter" aria-label="Filter by state"><option value="">All states / UTs</option></select>
         <select id="categoryFilter" class="top-filter" aria-label="Filter by category"><option value="">All categories</option><option>Flood</option><option>Cyclone</option><option>Landslide</option><option>Earthquake</option><option>Heatwave</option><option>Thunderstorm</option><option>Fire</option><option>Industrial accident</option><option>Other</option></select>
         <select id="priorityFilter" class="top-filter" aria-label="Filter by priority"><option value="">All priorities</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select>
@@ -57,7 +58,7 @@
     <div class="disclaimer-strip"><strong>INDEPENDENT EDUCATIONAL / EXHIBITION AWARENESS PLATFORM</strong><span>Not affiliated with Government of India, NDMA or IMD · Not an emergency hotline or response service</span></div>
 
     <div class="content-wrap" id="contentWrap">
-      <section class="view active" id="view-overview" data-title="Project overview">
+      <section class="view" id="view-overview" data-title="Project overview">
         <div class="overview-hero panel">
           <div class="overview-hero-copy">
             <div class="eyebrow">INDEPENDENT PLATFORM · PROJECT BRIEF</div>
@@ -124,7 +125,7 @@ http://localhost:3000</code></pre></div></article>
         </div>
       </section>
 
-      <section class="view" id="view-dashboard" data-title="Command centre">
+      <section class="view active" id="view-dashboard" data-title="Command centre">
         <div class="page-heading"><div><div class="eyebrow">NATIONAL SITUATIONAL AWARENESS</div><h1>Command centre</h1><p>Geographic context, stored submissions and coordination workflow records.</p></div><div class="heading-meta"><span class="last-updated"><i></i><span id="lastUpdated">Workspace connecting…</span></span><button class="button button-outline" id="generateSitrep">Print SitRep</button><button class="button button-outline" id="refreshAll">↻ Refresh</button></div></div>
         <div class="kpi-grid" id="kpiGrid"></div>
         <div class="dashboard-grid">
@@ -213,7 +214,7 @@ http://localhost:3000</code></pre></div></article>
       </section>
 
       <section class="view" id="view-about" data-title="About this platform">
-        <div class="page-heading"><div><div class="eyebrow">PLATFORM GOVERNANCE</div><h1>About NEXUS RAAHAT 360</h1><p>Purpose, architecture, data handling and responsible-use boundaries.</p></div><span class="data-chip">Version 1.2.5</span></div>
+        <div class="page-heading"><div><div class="eyebrow">PLATFORM GOVERNANCE</div><h1>About NEXUS RAAHAT 360</h1><p>Purpose, architecture, data handling and responsible-use boundaries.</p></div><span class="data-chip">Version 1.2.6</span></div>
         <div class="about-hero panel about-hero-v2"><div class="about-emblem"><img src="/assets/nexus-mark.svg" alt="NEXUS RAAHAT 360 logo" width="88" height="88"><span>INDEPENDENT PLATFORM</span></div><div class="about-hero-copy"><div class="eyebrow">INDEPENDENT NATIONAL MULTI-HAZARD INTELLIGENCE & COORDINATION PLATFORM</div><h2>Awareness, organised responsibly.</h2><p>NEXUS RAAHAT 360 is an independent educational and exhibition awareness application. It demonstrates how public-source information, geographic references and local coordination records can be organised in one transparent workspace.</p><div class="about-tagline">National Intelligence. Geographic Awareness. Coordinated Response.</div></div></div>
 
         <div class="about-section-head"><span>01</span><div><h2>Identity and scope</h2><p>What the platform is designed to demonstrate.</p></div></div>

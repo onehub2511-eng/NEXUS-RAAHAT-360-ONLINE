@@ -10,9 +10,10 @@ const liveMap = fs.readFileSync(path.join(root, 'public/js/live-map.js'), 'utf8'
 const css = fs.readFileSync(path.join(root, 'public/styles.css'), 'utf8');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
-test('project overview is the initial landing page and has a working map mount', () => {
-  assert.match(html, /<section class="view active" id="view-overview"/);
+test('Command Centre is the initial landing page and project overview remains available', () => {
+  assert.match(html, /<section class="view active" id="view-dashboard"/);
   assert.match(html, /data-view="overview"/);
+  assert.match(main, /currentView: 'dashboard'/);
   assert.match(html, /id="overviewMap"/);
   assert.match(main, /function renderOverviewMap\(\)/);
   assert.match(main, /renderLiveMap\(target/);
@@ -51,9 +52,9 @@ test('About page contains the five governance and architecture sections', () => 
 });
 
 test('release metadata is consistent', () => {
-  assert.equal(packageJson.version, '1.2.5');
-  assert.match(html, /Version 1\.2\.5/);
-  assert.match(html, /<section class="view active" id="view-overview"/);
+  assert.equal(packageJson.version, '1.2.6');
+  assert.match(html, /Version 1\.2\.6/);
+  assert.match(html, /<section class="view active" id="view-dashboard"/);
 });
 
 test('institutional palette and responsive landing styles are present', () => {
@@ -112,8 +113,8 @@ test('map pin coordinates are migrated, validated and rounded in public response
 });
 
 test('release metadata and initial weather status are current', () => {
-  assert.equal(packageJson.version, '1.2.5');
-  assert.match(html, /Version 1\.2\.5/);
+  assert.equal(packageJson.version, '1.2.6');
+  assert.match(html, /Version 1\.2\.6/);
   assert.match(html, /id="weatherSourceStatus">CONNECTING</);
 });
 
@@ -153,4 +154,27 @@ test('reviewer GeoJSON export and Audit Trail are protected and data-minimised',
 test('Command Centre SitRep action is a one-click Print SitRep button', () => {
   assert.match(html, /id="generateSitrep">Print SitRep</);
   assert.match(main, /\$\('#generateSitrep'\)\.addEventListener\('click', generateSitRep\)/);
+});
+
+
+test('universal search provides cross-module results and keyboard access', () => {
+  assert.match(html, /id="globalSearchSuggestions"/);
+  assert.match(html, /aria-controls="globalSearchSuggestions"/);
+  assert.match(main, /function renderGlobalSearchSuggestions\(\)/);
+  assert.match(main, /function activateGlobalSearchResult\(index\)/);
+  assert.match(main, /state\.resources\.forEach/);
+  assert.match(main, /state\.recoveryCases\.forEach/);
+  assert.match(main, /ArrowDown/);
+  assert.match(main, /state\.currentView === 'tasks'\) renderTasks\(\)/);
+});
+
+test('motion system respects reduced-motion preferences', () => {
+  assert.match(css, /@keyframes nexus-page-enter/);
+  assert.match(css, /@keyframes nexus-modal-in/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+});
+
+test('skip link and default command-centre navigation are accessible', () => {
+  assert.match(html, /class="skip-link" href="#contentWrap"/);
+  assert.match(html, /data-view="dashboard" aria-current="page"/);
 });
