@@ -53,7 +53,7 @@ test('About page contains the five governance and architecture sections', () => 
 
 test('release metadata is consistent', () => {
   assert.equal(packageJson.version, '1.2.6');
-  assert.match(html, /Version 1\.2\.5/);
+  assert.match(html, /Version 1\.2\.6/);
   assert.match(html, /<section class="view active" id="view-dashboard"/);
 });
 
@@ -114,7 +114,7 @@ test('map pin coordinates are migrated, validated and rounded in public response
 
 test('release metadata and initial weather status are current', () => {
   assert.equal(packageJson.version, '1.2.6');
-  assert.match(html, /Version 1\.2\.5/);
+  assert.match(html, /Version 1\.2\.6/);
   assert.match(html, /id="weatherSourceStatus">CONNECTING</);
 });
 
