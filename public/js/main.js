@@ -179,9 +179,8 @@ function renderGlobalSearchSuggestions() {
     results.push(item);
   };
 
-  if (!query) {
-    quickSearchViews.forEach(item => add(item));
-  } else {
+  quickSearchViews.forEach(item => add(item));
+  if (query) {
     state.regions.forEach(region => add({
       title: region.name,
       subtitle: `${region.capital} · ${region.type} reference location`,
@@ -327,7 +326,10 @@ function bindNavigation() {
     if (event.key === 'Escape' && !$('#globalSearchSuggestions').hidden) { closeGlobalSearchSuggestions(); return; }
     if (event.key === 'Escape') closeModal();
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('#globalSearch').focus(); renderGlobalSearchSuggestions(); }
+    if (event.key === 'Enter' && document.activeElement === $('#globalSearch') && !$('#globalSearchSuggestions').hidden) { const first = $('#globalSearchSuggestions [data-search-index]'); if (first) { event.preventDefault(); activateGlobalSearchResult(Number(first.dataset.searchIndex)); } }
     if (event.key === 'ArrowDown' && document.activeElement === $('#globalSearch')) { const first = $('#globalSearchSuggestions [data-search-index]'); if (first) { event.preventDefault(); first.focus(); } }
+    if (event.key === 'ArrowDown' && document.activeElement.closest?.('#globalSearchSuggestions')) { const results = $('#globalSearchSuggestions [data-search-index]'); const next = results[results.indexOf(document.activeElement) + 1]; if (next) { event.preventDefault(); next.focus(); } }
+    if (event.key === 'ArrowUp' && document.activeElement.closest?.('#globalSearchSuggestions')) { const results = $('#globalSearchSuggestions [data-search-index]'); const index = results.indexOf(document.activeElement); if (index <= 0) { event.preventDefault(); $('#globalSearch').focus(); } else { event.preventDefault(); results[index - 1].focus(); } }
   });
   $('#globalSearch').addEventListener('focus', renderGlobalSearchSuggestions);
   $('#globalSearchSuggestions').addEventListener('mousedown', event => { if (event.target.closest('[data-search-index]')) event.preventDefault(); });
