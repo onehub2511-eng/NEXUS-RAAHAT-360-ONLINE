@@ -1,6 +1,6 @@
 {
   "name": "nexus-raahat-360",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "private": true,
   "description": "Independent multi-hazard awareness and coordination platform with live public-source feeds and persistent workflows.",
   "main": "server.js",
