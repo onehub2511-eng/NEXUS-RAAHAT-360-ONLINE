@@ -14,7 +14,6 @@ test('Command Centre is the initial landing page and project overview remains av
   assert.match(html, /<section class="view active" id="view-dashboard"/);
   assert.match(html, /data-view="overview"/);
   assert.match(main, /currentView: 'dashboard'/);
-  assert.match(html, /data-view="overview"/);
   assert.match(html, /id="overviewMap"/);
   assert.match(main, /function renderOverviewMap\(\)/);
   assert.match(main, /renderLiveMap\(target/);
