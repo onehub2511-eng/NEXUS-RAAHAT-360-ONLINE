@@ -33,12 +33,13 @@ const state = {
   alertFilter: 'ALL',
   analytics: null,
   dataSources: [],
-  currentView: 'overview',
+  currentView: 'dashboard',
   reportFilter: 'ALL',
   activeReportsOnly: false,
   lowStockOnly: false,
   selectedRegion: 'Maharashtra',
   chartInstances: {},
+  searchResults: [],
   theme: localStorage.getItem('nexusTheme') === 'dark' ? 'dark' : 'light'
 };
 
@@ -152,6 +153,152 @@ function filteredResources() {
   const f = filters();
   return state.resources.filter(row => (!q || [row.name, row.category, row.location].join(' ').toLowerCase().includes(q)) && (!f.search || [row.name, row.category, row.location].join(' ').toLowerCase().includes(f.search)));
 }
+
+const quickSearchViews = [
+  { title: 'Command centre', subtitle: 'National situational overview', kind: 'NAVIGATE', view: 'dashboard' },
+  { title: 'India reference map', subtitle: 'Geographic intelligence and map layers', kind: 'MAP', view: 'map' },
+  { title: 'Weather intelligence', subtitle: 'Model forecasts and observations', kind: 'WEATHER', view: 'weather' },
+  { title: 'Live warnings', subtitle: 'Published warnings and hazard catalogues', kind: 'WARNINGS', view: 'alerts' },
+  { title: 'Live news', subtitle: 'Disaster-related media coverage', kind: 'NEWS', view: 'news' },
+  { title: 'Incident reports', subtitle: 'Public submissions and reviewer workflow', kind: 'REPORTS', view: 'incidents' },
+  { title: 'Relief inventory', subtitle: 'Stock, requests and movements', kind: 'RESOURCES', view: 'resources' },
+  { title: 'Tasks & recovery', subtitle: 'Coordination tasks and recovery milestones', kind: 'OPERATIONS', view: 'tasks' },
+  { title: 'Analytics & reports', subtitle: 'Stored-record metrics and exports', kind: 'ANALYTICS', view: 'analytics' },
+  { title: 'Data source health', subtitle: 'Provider availability and freshness', kind: 'SYSTEM', view: 'sources' }
+];
+
+function renderGlobalSearchSuggestions() {
+  const host = $('#globalSearchSuggestions');
+  if (!host) return;
+
+  const query = $('#globalSearch').value.trim().toLowerCase();
+  const results = [];
+  const add = (item, searchText = '') => {
+    if (results.length >= 12) return;
+    if (query && !`${item.title} ${item.subtitle} ${searchText}`.toLowerCase().includes(query)) return;
+    results.push(item);
+  };
+
+  if (!query) {
+    quickSearchViews.forEach(item => add(item));
+  } else {
+    state.regions.forEach(region => add({
+      title: region.name,
+      subtitle: `${region.capital} · ${region.type} reference location`,
+      kind: 'REGION',
+      view: 'map',
+      region: region.name
+    }, region.capital));
+
+    state.incidents.forEach(item => add({
+      title: `${item.tracking_id} · ${item.category}`,
+      subtitle: `${item.locality}, ${item.state} · ${item.verification_status}`,
+      kind: 'INCIDENT',
+      view: 'incidents',
+      query: item.tracking_id
+    }, `${item.description || ''} ${item.priority || ''}`));
+
+    (state.alerts.items || []).forEach(item => add({
+      title: item.title || item.event || 'Hazard record',
+      subtitle: `${item.source || 'External source'} · ${item.location || 'Area not specified'}`,
+      kind: 'WARNING / EVENT',
+      view: 'alerts',
+      query: item.title || item.event || ''
+    }, `${item.event || ''} ${item.description || ''}`));
+
+    (state.news.items || []).forEach(item => add({
+      title: item.title || 'Untitled article',
+      subtitle: `${item.source || 'Publisher'} · media coverage`,
+      kind: 'NEWS',
+      view: 'news',
+      query: item.title || ''
+    }, item.excerpt || ''));
+
+    state.weather.items.forEach(item => add({
+      title: item.name,
+      subtitle: 'Weather reference location · Open-Meteo model',
+      kind: 'WEATHER',
+      view: 'weather',
+      query: item.name
+    }, ''));
+
+    state.resources.forEach(item => add({
+      title: item.name,
+      subtitle: `${item.category} · ${item.location}`,
+      kind: 'INVENTORY',
+      view: 'resources',
+      query: item.name
+    }, item.category || ''));
+
+    state.tasks.forEach(item => add({
+      title: item.title,
+      subtitle: `${item.state} · ${item.status} · ${item.assignee}`,
+      kind: 'TASK',
+      view: 'tasks',
+      query: item.title
+    }, item.description || ''));
+
+    state.recoveryCases.forEach(item => add({
+      title: item.title,
+      subtitle: `${item.locality}, ${item.state} · ${item.status}`,
+      kind: 'RECOVERY',
+      view: 'tasks',
+      query: item.title
+    }, 'recovery case'));
+  }
+
+  state.searchResults = results.slice(0, 9);
+  const heading = query ? 'WORKSPACE MATCHES' : 'QUICK NAVIGATION';
+  const body = state.searchResults.map((item, index) => `
+    <button type="button" class="global-search-result" role="option" data-search-index="${index}">
+      <span class="search-result-kind">${esc(item.kind)}</span>
+      <span class="search-result-copy"><strong>${esc(item.title)}</strong><small>${esc(item.subtitle)}</small></span>
+      <span class="search-result-arrow" aria-hidden="true">↗</span>
+    </button>`).join('');
+  host.innerHTML = `<div class="search-results-heading"><span>${heading}</span><span>${query ? `${state.searchResults.length} FOUND` : 'TYPE TO SEARCH'}</span></div>${body || '<div class="search-no-results"><strong>No matching workspace records</strong><span>Try a region, reference number, hazard, publisher or resource name.</span></div>'}`;
+  host.hidden = false;
+  $('#globalSearch').setAttribute('aria-expanded', 'true');
+}
+
+function closeGlobalSearchSuggestions() {
+  const host = $('#globalSearchSuggestions');
+  if (!host) return;
+  host.hidden = true;
+  $('#globalSearch').setAttribute('aria-expanded', 'false');
+}
+
+function activateGlobalSearchResult(index) {
+  const result = state.searchResults[index];
+  if (!result) return;
+
+  closeGlobalSearchSuggestions();
+
+  if (result.region) {
+    $('#globalSearch').value = '';
+    state.selectedRegion = result.region;
+    showView('map');
+    return;
+  }
+
+  if (result.view === 'news') {
+    $('#globalSearch').value = '';
+    $('#newsSearch').value = result.query || '';
+    showView('news');
+    return;
+  }
+
+  if (result.view === 'weather') {
+    $('#globalSearch').value = '';
+    $('#weatherSearch').value = result.query || '';
+    showView('weather');
+    renderWeatherTable();
+    return;
+  }
+
+  $('#globalSearch').value = result.query || '';
+  showView(result.view);
+}
+
 function bindNavigation() {
   $('#brandHome').addEventListener('click', event => { event.preventDefault(); showView('overview'); });
   $('#sidebarToggle').setAttribute('aria-expanded', String(!window.matchMedia('(max-width: 900px)').matches));
@@ -177,15 +324,23 @@ function bindNavigation() {
   $('#modalClose').addEventListener('click', closeModal);
   $('#modalLayer').addEventListener('click', event => { if (event.target === $('#modalLayer')) closeModal(); });
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('#globalSearchSuggestions').hidden) { closeGlobalSearchSuggestions(); return; }
     if (event.key === 'Escape') closeModal();
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('#globalSearch').focus(); }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('#globalSearch').focus(); renderGlobalSearchSuggestions(); }
+    if (event.key === 'ArrowDown' && document.activeElement === $('#globalSearch')) { const first = $('#globalSearchSuggestions [data-search-index]'); if (first) { event.preventDefault(); first.focus(); } }
   });
+  $('#globalSearch').addEventListener('focus', renderGlobalSearchSuggestions);
+  $('#globalSearchSuggestions').addEventListener('mousedown', event => { if (event.target.closest('[data-search-index]')) event.preventDefault(); });
+  $('#globalSearchSuggestions').addEventListener('click', event => { const option = event.target.closest('[data-search-index]'); if (option) activateGlobalSearchResult(Number(option.dataset.searchIndex)); });
+  document.addEventListener('pointerdown', event => { if (!event.target.closest('.global-search-wrap')) closeGlobalSearchSuggestions(); });
   $('#globalSearch').addEventListener('input', () => {
+    renderGlobalSearchSuggestions();
     if (state.currentView === 'incidents') renderIncidents();
     if (state.currentView === 'map') renderMaps();
     if (state.currentView === 'news') renderNews();
     if (state.currentView === 'alerts') renderAlerts();
     if (state.currentView === 'resources') renderResources();
+    if (state.currentView === 'tasks') renderTasks();
   });
   ['stateFilter', 'categoryFilter', 'priorityFilter'].forEach(id => $(`#${id}`).addEventListener('change', () => {
     if (state.currentView === 'incidents') renderIncidents();
@@ -838,7 +993,9 @@ async function updateRequestStatus(id, status) {
 
 function renderTasks() {
   const visible = $('#taskStatusFilter').value;
-  const rows = visible === 'ACTIVE' ? state.tasks.filter(item => item.status !== 'COMPLETED') : visible ? state.tasks.filter(item => item.status === visible) : state.tasks;
+  const query = filters().search;
+  const searchable = state.tasks.filter(item => !query || `${item.title} ${item.description} ${item.state} ${item.assignee} ${item.status}`.toLowerCase().includes(query));
+  const rows = visible === 'ACTIVE' ? searchable.filter(item => item.status !== 'COMPLETED') : visible ? searchable.filter(item => item.status === visible) : searchable;
   const summary = [
     ['Total tasks', state.tasks.length, 'Stored tasks'],
     ['Queued', state.tasks.filter(item => item.status === 'QUEUED').length, 'Awaiting start'],
@@ -877,7 +1034,9 @@ function showTaskForm() {
   });
 }
 function renderRecovery() {
-  $('#recoveryList').innerHTML = state.recoveryCases.length ? state.recoveryCases.map(item => `<div class="recovery-item"><div><strong>${esc(item.title)}</strong><small>${esc(item.locality)}, ${esc(item.state)} · ${statusPill(item.status)}</small>${state.session.authenticated ? `<select data-case-status="${item.id}" aria-label="Update recovery case status">${['PLANNING','IN PROGRESS','MONITORING','COMPLETED'].map(value => `<option ${item.status === value ? 'selected' : ''}>${value}</option>`).join('')}</select>` : ''}</div><div class="recovery-milestone">${(item.milestones || []).map(milestone => `<div style="margin:3px 0">${statusPill(milestone.status)} ${esc(milestone.title)} ${state.session.authenticated ? `<select data-milestone-status="${milestone.id}" aria-label="Update milestone status"><option ${milestone.status === 'PENDING' ? 'selected' : ''}>PENDING</option><option ${milestone.status === 'IN PROGRESS' ? 'selected' : ''}>IN PROGRESS</option><option ${milestone.status === 'COMPLETED' ? 'selected' : ''}>COMPLETED</option><option ${milestone.status === 'BLOCKED' ? 'selected' : ''}>BLOCKED</option></select>` : ''}</div>`).join('') || 'No milestones recorded'}</div><div>${state.session.authenticated ? `<button class="mini-action" data-add-milestone="${item.id}">＋ Milestone</button>` : ''}</div></div>`).join('') : emptyState('No recovery cases', 'Create a platform recovery case and add milestones after reviewer sign-in.');
+  const query = filters().search;
+  const cases = state.recoveryCases.filter(item => !query || `${item.title} ${item.locality} ${item.state} ${item.status}`.toLowerCase().includes(query));
+  $('#recoveryList').innerHTML = cases.length ? cases.map(item => `<div class="recovery-item"><div><strong>${esc(item.title)}</strong><small>${esc(item.locality)}, ${esc(item.state)} · ${statusPill(item.status)}</small>${state.session.authenticated ? `<select data-case-status="${item.id}" aria-label="Update recovery case status">${['PLANNING','IN PROGRESS','MONITORING','COMPLETED'].map(value => `<option ${item.status === value ? 'selected' : ''}>${value}</option>`).join('')}</select>` : ''}</div><div class="recovery-milestone">${(item.milestones || []).map(milestone => `<div style="margin:3px 0">${statusPill(milestone.status)} ${esc(milestone.title)} ${state.session.authenticated ? `<select data-milestone-status="${milestone.id}" aria-label="Update milestone status"><option ${milestone.status === 'PENDING' ? 'selected' : ''}>PENDING</option><option ${milestone.status === 'IN PROGRESS' ? 'selected' : ''}>IN PROGRESS</option><option ${milestone.status === 'COMPLETED' ? 'selected' : ''}>COMPLETED</option><option ${milestone.status === 'BLOCKED' ? 'selected' : ''}>BLOCKED</option></select>` : ''}</div>`).join('') || 'No milestones recorded'}</div><div>${state.session.authenticated ? `<button class="mini-action" data-add-milestone="${item.id}">＋ Milestone</button>` : ''}</div></div>`).join('') : emptyState('No recovery cases', 'Create a platform recovery case and add milestones after reviewer sign-in.');
   $$('[data-case-status]').forEach(select => select.addEventListener('change', async () => {
     try { await api(`/api/recovery/${select.dataset.caseStatus}`, { method: 'PATCH', body: JSON.stringify({ status: select.value }) }); await loadWorkspace(); toast('Recovery case status updated.', 'success'); }
     catch (error) { toast(error.message, 'error'); }
